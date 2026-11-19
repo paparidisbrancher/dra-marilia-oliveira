@@ -742,7 +742,14 @@ a.canal:hover { border-top-color: var(--cafe); }
   }), { threshold: 0.3 });
   document.querySelectorAll('.retrato, .anatomia').forEach((el) => revela.observe(el));
 
-
+  // Esconde a barra flutuante quando a chamada final já está visível na tela.
+  const flutuante = document.getElementById('flutuante');
+  const finalSecao = document.querySelector('.final');
+  if (flutuante && finalSecao) {
+    new IntersectionObserver((entradas) => {
+      flutuante.classList.toggle('on', !entradas[0].isIntersecting);
+    }, { threshold: 0.15 }).observe(finalSecao);
+  }
 })();
 </script>
 </body>
